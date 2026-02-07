@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Surprise ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #ffe6ee;
+  text-align: center;
+  padding: 20px;
+  overflow: hidden;
+}
+
+h2 {
+  color: #c2185b;
+}
+
+button {
+  padding: 12px 28px;
+  margin: 10px;
+  font-size: 16px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+.yes {
+  background: #e91e63;
+  color: white;
+}
+
+.no {
+  background: gray;
+  color: white;
+}
+
+.hidden {
+  display: none;
+}
+
+img {
+  width: 90%;
+  max-width: 350px;
+  border-radius: 15px;
+  margin-top: 20px;
+}
+
+/* Rose animation */
+.rose {
+  position: absolute;
+  top: -40px;
+  font-size: 28px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music (plays after first YES click – works on mobile) -->
+<iframe id="bgMusic" style="display:none" allow="autoplay"></iframe>
+
+<!-- Question 1 -->
+<div id="q1">
+  <h2>Do you love me? ❤️</h2>
+  <button class="yes" onclick="playMusic(); showQ2()">Yes</button>
+  <button class="no">No</button>
+</div>
+
+<!-- Question 2 -->
+<div id="q2" class="hidden">
+  <h2>Do you believe he loves you? 💕</h2>
+  <button class="yes" onclick="showLove()">Yes</button>
+  <button class="no" onclick="showMessage()">No</button>
+</div>
+
+<!-- YES Result -->
+<div id="love" class="hidden">
+  <h2>Happy Valentine’s Day My Love 🌹</h2>
+  <img src="image.jpg" alt="Love Image">
+</div>
+
+<!-- NO Result -->
+<div id="message" class="hidden">
+  <h2>Give me more time,<br>I am trying my best to love you ❤️</h2>
+</div>
+
+<script>
+function playMusic() {
+  document.getElementById("bgMusic").src =
+    "https://www.youtube.com/embed/-8C_2BBVWk8?autoplay=1&loop=1&playlist=-8C_2BBVWk8";
+}
+
+function showQ2() {
+  document.getElementById("q1").classList.add("hidden");
+  document.getElementById("q2").classList.remove("hidden");
+}
+
+function showLove() {
+  document.getElementById("q2").classList.add("hidden");
+  document.getElementById("love").classList.remove("hidden");
+  createRoses();
+}
+
+function showMessage() {
+  document.getElementById("q2").classList.add("hidden");
+  document.getElementById("message").classList.remove("hidden");
+}
+
+function createRoses() {
+  for (let i = 0; i < 25; i++) {
+    let rose = document.createElement("div");
+    rose.className = "rose";
+    rose.innerHTML = "🌹";
+    rose.style.left = Math.random() * 100 + "vw";
+    rose.style.animationDuration = (3 + Math.random() * 4) + "s";
+    document.body.appendChild(rose);
+  }
+}
+</script>
+
+</body>
+</html>
